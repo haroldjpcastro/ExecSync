@@ -1,287 +1,890 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="system">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ExecSync · Operational Governance & Action Ledger</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300..600;1,14..32,300..600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,400..700;1,14..32,400..600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
-  /* Base Variables - Dark Mode (Default) */
   :root {
-    --bg-base: #0B0F17;
-    --bg-surface: rgba(21, 27, 38, 0.65);
-    --bg-surface-hover: rgba(30, 39, 54, 0.75);
-    --bg-input: rgba(15, 21, 32, 0.8);
-    --glass-border: rgba(255, 255, 255, 0.08);
-    --glass-border-light: rgba(255, 255, 255, 0.16);
-    --accent-blue: #6366F1;
-    --accent-cyan: #38BDF8;
-    --accent-emerald: #10B981;
+    color-scheme: dark;
+    /* Dr. Doom Emerald Dark Palette */
+    --bg-base: #060A08;
+    --bg-elevated: #0B120F;
+    --bg-surface: rgba(13, 22, 18, 0.78);
+    --bg-surface-hover: rgba(19, 33, 27, 0.90);
+    --bg-subcard: rgba(16, 28, 23, 0.72);
+    --bg-input: rgba(8, 14, 11, 0.88);
+    --bg-topbar: rgba(8, 13, 11, 0.72);
+
+    --glass-border: rgba(167, 243, 208, 0.10);
+    --glass-border-light: rgba(110, 231, 183, 0.24);
+    --specular-edge: inset 0 1px 0 0 rgba(209, 250, 229, 0.14);
+
+    /* Emerald Core & Semantic Accents */
+    --emerald-deep: #064E3B;
+    --emerald-primary: #059669;
+    --emerald-bright: #10B981;
+    --emerald-glow: #34D399;
+    --emerald-soft: rgba(16, 185, 129, 0.14);
+    --emerald-ring: rgba(16, 185, 129, 0.30);
+
+    --accent-teal: #2DD4BF;
     --accent-amber: #F59E0B;
     --accent-rose: #F43F5E;
-    --text-main: #F3F4F6;
-    --text-muted: #9CA3AF;
-    --text-dim: #6B7280;
-    --title-gradient: linear-gradient(135deg, #FFFFFF 0%, #9CA3AF 100%);
-    --card-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
-    --modal-bg: #111723;
-    --radius: 14px;
-    --radius-sm: 8px;
+
+    /* Typography & Contrast */
+    --text-main: #F4FBF7;
+    --text-secondary: #D1FAE5;
+    --text-muted: #94A89E;
+    --text-dim: #647A6F;
+
+    /* Gradients */
+    --title-gradient: linear-gradient(135deg, #FFFFFF 0%, #D1FAE5 55%, #6EE7B7 100%);
+    --title-muted-ink: #86A396;
+    --btn-primary-bg: linear-gradient(135deg, #10B981 0%, #059669 50%, #047857 100%);
+    --btn-primary-hover: linear-gradient(135deg, #34D399 0%, #10B981 50%, #059669 100%);
+    --card-wash: radial-gradient(120% 80% at 10% 0%, rgba(16, 185, 129, 0.07) 0%, transparent 55%);
+    --ambient-glow-1: rgba(5, 150, 105, 0.18);
+    --ambient-glow-2: rgba(13, 148, 136, 0.12);
+
+    /* Shadows & Depth (Slack flat-skeuo balance + Apple cinema) */
+    --card-shadow: 0 20px 44px -16px rgba(0, 0, 0, 0.72), 0 2px 8px -2px rgba(0, 0, 0, 0.45);
+    --card-shadow-hover: 0 24px 52px -14px rgba(0, 0, 0, 0.82), 0 0 0 1px rgba(52, 211, 153, 0.18);
+    --btn-shadow: 0 4px 16px -2px rgba(5, 150, 105, 0.42), inset 0 1px 0 0 rgba(255, 255, 255, 0.25);
+    --modal-bg: #0C1410;
+    --select-opt-bg: #0C1410;
+    --select-opt-fg: #F4FBF7;
+
+    --radius: 16px;
+    --radius-sm: 10px;
+    --font-display: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-    --font-mono: 'JetBrains Mono', monospace;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
   }
 
-  /* Light Theme Variables */
-  html[data-theme="light"] {
-    --bg-base: #F8FAFC;
-    --bg-surface: rgba(255, 255, 255, 0.85);
-    --bg-surface-hover: rgba(241, 245, 249, 0.95);
+  html[data-theme="light"], body[data-theme="light"] {
+    color-scheme: light;
+    /* Crisp Executive Light Palette with Latverian Emerald */
+    --bg-base: #F3F7F5;
+    --bg-elevated: #FFFFFF;
+    --bg-surface: rgba(255, 255, 255, 0.88);
+    --bg-surface-hover: rgba(236, 253, 245, 0.75);
+    --bg-subcard: #EDF3F0;
     --bg-input: #FFFFFF;
-    --glass-border: rgba(0, 0, 0, 0.08);
-    --glass-border-light: rgba(0, 0, 0, 0.15);
-    --accent-blue: #4F46E5;
-    --accent-cyan: #0284C7;
-    --accent-emerald: #059669;
+    --bg-topbar: rgba(255, 255, 255, 0.78);
+
+    --glass-border: rgba(6, 78, 59, 0.10);
+    --glass-border-light: rgba(5, 150, 105, 0.28);
+    --specular-edge: inset 0 1px 0 0 rgba(255, 255, 255, 0.95);
+
+    --emerald-deep: #064E3B;
+    --emerald-primary: #047857;
+    --emerald-bright: #059669;
+    --emerald-glow: #10B981;
+    --emerald-soft: rgba(5, 150, 105, 0.10);
+    --emerald-ring: rgba(5, 150, 105, 0.24);
+
+    --accent-teal: #0D9488;
     --accent-amber: #D97706;
     --accent-rose: #E11D48;
-    --text-main: #0F172A;
-    --text-muted: #475569;
-    --text-dim: #94A3B8;
-    --title-gradient: linear-gradient(135deg, #0F172A 0%, #475569 100%);
-    --card-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+
+    --text-main: #0B1913;
+    --text-secondary: #065F46;
+    --text-muted: #465B51;
+    --text-dim: #6B7F75;
+
+    --title-gradient: linear-gradient(135deg, #06281E 0%, #065F46 60%, #059669 100%);
+    --title-muted-ink: #5A7166;
+    --btn-primary-bg: linear-gradient(135deg, #059669 0%, #047857 55%, #065F46 100%);
+    --btn-primary-hover: linear-gradient(135deg, #10B981 0%, #059669 55%, #047857 100%);
+    --card-wash: radial-gradient(120% 80% at 10% 0%, rgba(5, 150, 105, 0.05) 0%, transparent 58%);
+    --ambient-glow-1: rgba(16, 185, 129, 0.10);
+    --ambient-glow-2: rgba(13, 148, 136, 0.07);
+
+    --card-shadow: 0 14px 34px -14px rgba(6, 40, 30, 0.10), 0 2px 6px -1px rgba(6, 40, 30, 0.05);
+    --card-shadow-hover: 0 20px 42px -12px rgba(6, 78, 59, 0.15), 0 0 0 1px rgba(5, 150, 105, 0.22);
+    --btn-shadow: 0 4px 14px -2px rgba(4, 120, 87, 0.30), inset 0 1px 0 0 rgba(255, 255, 255, 0.28);
     --modal-bg: #FFFFFF;
-  }
-
-  /* Explicit Dark Theme Variables */
-  html[data-theme="dark"] {
-    --bg-base: #0B0F17;
-    --bg-surface: rgba(21, 27, 38, 0.65);
-    --bg-surface-hover: rgba(30, 39, 54, 0.75);
-    --bg-input: rgba(15, 21, 32, 0.8);
-    --glass-border: rgba(255, 255, 255, 0.08);
-    --glass-border-light: rgba(255, 255, 255, 0.16);
-    --accent-blue: #6366F1;
-    --accent-cyan: #38BDF8;
-    --accent-emerald: #10B981;
-    --accent-amber: #F59E0B;
-    --accent-rose: #F43F5E;
-    --text-main: #F3F4F6;
-    --text-muted: #9CA3AF;
-    --text-dim: #6B7280;
-    --title-gradient: linear-gradient(135deg, #FFFFFF 0%, #9CA3AF 100%);
-    --card-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
-    --modal-bg: #111723;
-  }
-
-  /* System theme query fallback */
-  @media (prefers-color-scheme: light) {
-    html[data-theme="system"] {
-      --bg-base: #F8FAFC;
-      --bg-surface: rgba(255, 255, 255, 0.85);
-      --bg-surface-hover: rgba(241, 245, 249, 0.95);
-      --bg-input: #FFFFFF;
-      --glass-border: rgba(0, 0, 0, 0.08);
-      --glass-border-light: rgba(0, 0, 0, 0.15);
-      --accent-blue: #4F46E5;
-      --accent-cyan: #0284C7;
-      --accent-emerald: #059669;
-      --accent-amber: #D97706;
-      --accent-rose: #E11D48;
-      --text-main: #0F172A;
-      --text-muted: #475569;
-      --text-dim: #94A3B8;
-      --title-gradient: linear-gradient(135deg, #0F172A 0%, #475569 100%);
-      --card-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
-      --modal-bg: #FFFFFF;
-    }
+    --select-opt-bg: #FFFFFF;
+    --select-opt-fg: #0B1913;
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
   body {
     background-color: var(--bg-base);
     color: var(--text-main);
     font-family: var(--font-sans);
     font-size: 14px;
-    line-height: 1.5;
+    line-height: 1.55;
+    font-synthesis: none;
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    letter-spacing: -0.011em;
     min-height: 100vh;
-    padding: 24px 12px;
-    transition: background-color 0.3s ease, color 0.3s ease;
+    position: relative;
+    transition: background-color 0.2s ease, color 0.2s ease;
   }
 
-  @media (min-width: 640px) { body { padding: 32px 16px; } }
+  /* Apple-inspired Ambient Cinema Backdrop */
+  .ambient-backdrop {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background:
+      radial-gradient(circle at 14% 10%, var(--ambient-glow-1) 0%, transparent 44%),
+      radial-gradient(circle at 86% 78%, var(--ambient-glow-2) 0%, transparent 46%);
+  }
 
-  .container { max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 20px; }
+  /* Frosted Sticky Navigation Bar (Apple restraint) */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: var(--bg-topbar);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--glass-border);
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+  }
 
-  /* Glass Cards */
+  .topbar-inner {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  @media (min-width: 640px) {
+    .topbar-inner { padding: 14px 24px; }
+  }
+  @media (min-width: 1024px) {
+    .topbar-inner { padding: 14px 32px; }
+  }
+
+  .brand-lockup {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  .brand-mark {
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+    background: var(--btn-primary-bg);
+    box-shadow: var(--btn-shadow);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: #FFFFFF;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 14px;
+    letter-spacing: -0.03em;
+  }
+
+  .brand-text {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .brand-name {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 16px;
+    letter-spacing: -0.025em;
+    color: var(--text-main);
+    white-space: nowrap;
+  }
+
+  .brand-divider {
+    display: none;
+    color: var(--text-dim);
+    font-size: 12px;
+  }
+
+  .brand-tag {
+    display: none;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-muted);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  @media (min-width: 640px) {
+    .brand-divider, .brand-tag { display: inline; }
+  }
+
+  /* Main Container */
+  .container {
+    position: relative;
+    z-index: 1;
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 20px 16px 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  @media (min-width: 640px) {
+    .container { padding: 28px 24px 48px; gap: 24px; }
+  }
+  @media (min-width: 1024px) {
+    .container { padding: 32px 32px 56px; gap: 28px; }
+  }
+
+  /* Hero Header (ClickUp two-tone contrast + Apple brevity + Slack eyebrow) */
+  .hero-header {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-bottom: 4px;
+  }
+
+  .header-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--emerald-glow);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  html[data-theme="light"] .header-eyebrow {
+    color: var(--emerald-primary);
+  }
+
+  .header-eyebrow::before {
+    content: '';
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--emerald-bright);
+    box-shadow: 0 0 10px var(--emerald-bright);
+    flex-shrink: 0;
+  }
+
+  .title {
+    font-family: var(--font-display);
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+    background: var(--title-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .title-secondary {
+    -webkit-text-fill-color: var(--title-muted-ink);
+    font-weight: 600;
+  }
+
+  @media (min-width: 640px) {
+    .title { font-size: 32px; }
+  }
+  @media (min-width: 1024px) {
+    .title { font-size: 36px; }
+  }
+
+  .subtitle {
+    color: var(--text-muted);
+    font-size: 14px;
+    max-width: 640px;
+  }
+
+  /* Metrics Grid (HubSpot hover life + ClickUp bento wash) */
+  .metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  @media (min-width: 640px) {
+    .metrics-grid { gap: 16px; }
+  }
+
+  .metric-card {
+    background: var(--card-wash), var(--bg-surface);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius);
+    padding: 14px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: var(--specular-edge), var(--card-shadow);
+    transition: transform 0.3s var(--ease-spring), border-color 0.25s ease, box-shadow 0.3s ease, background-color 0.25s ease;
+  }
+
+  @media (min-width: 640px) {
+    .metric-card { padding: 18px 22px; gap: 8px; }
+  }
+
+  .metric-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--glass-border-light);
+    box-shadow: var(--specular-edge), var(--card-shadow-hover);
+  }
+
+  .metric-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    line-height: 1.25;
+  }
+
+  @media (min-width: 640px) {
+    .metric-label {
+      font-size: 11px;
+      letter-spacing: 0.04em;
+    }
+  }
+
+  .metric-value {
+    font-size: 24px;
+    font-weight: 700;
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum" 1;
+    color: var(--text-main);
+    line-height: 1.1;
+  }
+
+  @media (min-width: 640px) {
+    .metric-value { font-size: 30px; }
+  }
+
+  /* Workspace 2-Column Split on Desktop, Clean Stack on Mobile/Tablet */
+  .workspace-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+    align-items: start;
+  }
+
+  @media (min-width: 1024px) {
+    .workspace-grid {
+      grid-template-columns: minmax(340px, 400px) minmax(0, 1fr);
+      gap: 24px;
+    }
+    .glass-card.sticky-panel {
+      position: sticky;
+      top: 82px;
+    }
+  }
+
+  /* Glass & Specular Cards */
   .glass-card {
-    background: var(--bg-surface);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
+    background: var(--card-wash), var(--bg-surface);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
     border: 1px solid var(--glass-border);
     border-radius: var(--radius);
     padding: 18px;
     position: relative;
-    box-shadow: var(--card-shadow);
-    transition: background 0.3s ease, border-color 0.3s ease;
+    overflow: hidden;
+    box-shadow: var(--specular-edge), var(--card-shadow);
+    transition: transform 0.35s var(--ease-spring), border-color 0.25s ease, box-shadow 0.35s ease;
   }
 
-  @media (min-width: 640px) { .glass-card { padding: 24px; } }
-
-  .header {
-    display: flex; flex-direction: column; gap: 16px;
-    border-bottom: 1px solid var(--glass-border); padding-bottom: 20px;
-  }
-
-  @media (min-width: 768px) {
-    .header { flex-direction: row; justify-content: space-between; align-items: flex-end; }
-  }
-
-  .header-eyebrow {
-    font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.15em;
-    text-transform: uppercase; color: var(--accent-cyan); margin-bottom: 4px;
-    display: flex; align-items: center; gap: 8px;
-  }
-  .header-eyebrow::before {
-    content: ''; width: 6px; height: 6px; border-radius: 50%;
-    background: var(--accent-cyan); box-shadow: 0 0 10px var(--accent-cyan);
-  }
-  .title {
-    font-size: 24px; font-weight: 600; letter-spacing: -0.02em;
-    background: var(--title-gradient); -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
-  @media (min-width: 640px) { .title { font-size: 28px; } }
-  .subtitle { color: var(--text-muted); font-size: 13px; margin-top: 4px; }
-
-  /* Metrics Grid */
-  .metrics-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
-  .metric-card {
-    background: var(--bg-surface); backdrop-filter: blur(12px);
-    border: 1px solid var(--glass-border); border-radius: var(--radius);
-    padding: 14px 16px; display: flex; flex-direction: column; gap: 4px;
-    box-shadow: var(--card-shadow);
-  }
-  .metric-label { font-size: 11px; color: var(--text-muted); }
-  .metric-value { font-size: 24px; font-weight: 600; font-family: var(--font-mono); color: var(--text-main); }
-
-  /* Form & Inputs */
-  .form-grid { display: grid; grid-template-columns: 1fr; gap: 14px; margin-top: 14px; }
   @media (min-width: 640px) {
-    .form-grid { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+    .glass-card { padding: 24px; }
+  }
+
+  .glass-card:hover {
+    border-color: var(--glass-border-light);
+    box-shadow: var(--specular-edge), var(--card-shadow-hover);
+  }
+
+  /* Specular Cursor Spotlight */
+  .specular-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      380px circle at var(--mouse-x, 50%) var(--mouse-y, 0%),
+      rgba(52, 211, 153, 0.08),
+      transparent 60%
+    );
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  html[data-theme="light"] .specular-card::before {
+    background: radial-gradient(
+      380px circle at var(--mouse-x, 50%) var(--mouse-y, 0%),
+      rgba(5, 150, 105, 0.06),
+      transparent 60%
+    );
+  }
+
+  .specular-card:hover::before {
+    opacity: 1;
+  }
+
+  .glass-card > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  .card-heading {
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--text-main);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .card-heading-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 3px;
+    background: var(--btn-primary-bg);
+    display: inline-block;
+    flex-shrink: 0;
+  }
+
+  /* Form Controls */
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+    margin-top: 16px;
+  }
+
+  @media (min-width: 540px) and (max-width: 1023px) {
+    .form-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
     .full-width { grid-column: 1 / -1; }
   }
 
-  label { display: block; font-size: 12px; font-weight: 500; color: var(--text-muted); margin-bottom: 6px; }
+  label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+    letter-spacing: 0.01em;
+  }
+
   input, select, textarea {
-    width: 100%; background: var(--bg-input); border: 1px solid var(--glass-border);
-    border-radius: var(--radius-sm); padding: 10px 12px; color: var(--text-main);
-    font-family: var(--font-sans); font-size: 13px; outline: none;
-    transition: all 0.2s ease;
+    width: 100%;
+    background: var(--bg-input);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-sm);
+    padding: 10px 12px;
+    color: var(--text-main);
+    font-family: var(--font-sans);
+    font-size: 13.5px;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
   }
+
+  input::placeholder, textarea::placeholder {
+    color: var(--text-dim);
+  }
+
   input:focus, select:focus, textarea:focus {
-    border-color: var(--accent-blue); box-shadow: 0 0 12px rgba(99, 102, 241, 0.25);
+    border-color: var(--emerald-bright);
+    box-shadow: 0 0 0 3px var(--emerald-soft);
   }
 
-  /* Buttons */
-  .btn-group { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  select {
+    cursor: pointer;
+  }
+
+  select option {
+    background: var(--select-opt-bg);
+    color: var(--select-opt-fg);
+  }
+
+  /* Buttons (HubSpot micro-interactions + Slack flat-skeuo + Apple pills) */
+  .btn-group {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    flex-shrink: 0;
+  }
+
   .btn {
-    background: rgba(125, 125, 125, 0.08); border: 1px solid var(--glass-border);
-    color: var(--text-main); padding: 8px 14px; border-radius: var(--radius-sm);
-    font-size: 12px; font-weight: 500; cursor: pointer; display: inline-flex;
-    align-items: center; gap: 6px; transition: all 0.2s ease; text-decoration: none;
+    background: var(--bg-subcard);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--specular-edge);
+    color: var(--text-main);
+    padding: 8px 14px;
+    min-height: 36px;
+    border-radius: 999px;
+    font-family: var(--font-sans);
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.2s var(--ease-spring), box-shadow 0.2s ease;
   }
-  .btn:hover { background: rgba(125, 125, 125, 0.16); border-color: var(--glass-border-light); }
+
+  .btn:hover {
+    background: var(--bg-surface-hover);
+    border-color: var(--glass-border-light);
+    transform: translateY(-1px);
+  }
+
+  .btn:active {
+    transform: scale(0.98);
+  }
+
+  .btn-icon-nudge {
+    display: inline-block;
+    transition: transform 0.25s var(--ease-spring);
+  }
+
+  .btn:hover .btn-icon-nudge {
+    transform: translateX(2px);
+  }
+
   .btn-primary {
-    background: linear-gradient(135deg, var(--accent-blue) 0%, #4338CA 100%);
-    color: #FFFFFF !important; border: 1px solid rgba(255, 255, 255, 0.2);
-    box-shadow: 0 4px 14px rgba(79, 70, 229, 0.35);
+    background: var(--btn-primary-bg);
+    color: #FFFFFF !important;
+    border: 1px solid rgba(255, 255, 255, 0.20);
+    box-shadow: var(--btn-shadow);
   }
-  .btn-sm { padding: 4px 8px; font-size: 11px; }
 
-  /* Table & Badges */
-  .table-wrap { overflow-x: auto; margin-top: 12px; -webkit-overflow-scrolling: touch; }
-  table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 600px; }
+  .btn-primary:hover {
+    background: var(--btn-primary-hover);
+    border-color: rgba(255, 255, 255, 0.32);
+    box-shadow: 0 8px 22px -2px rgba(5, 150, 105, 0.50), inset 0 1px 0 0 rgba(255, 255, 255, 0.30);
+  }
+
+  .btn-sm {
+    padding: 5px 10px;
+    min-height: 30px;
+    font-size: 11.5px;
+    border-radius: 8px;
+  }
+
+  .btn-submit-full {
+    width: 100%;
+    min-height: 42px;
+    font-size: 13.5px;
+  }
+
+  @media (max-width: 480px) {
+    .topbar .btn {
+      padding: 6px 10px;
+      font-size: 11.5px;
+      min-height: 34px;
+    }
+    .btn-label-desktop { display: none; }
+  }
+
+  /* Ledger Toolbar & Table */
+  .ledger-toolbar {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  @media (min-width: 560px) {
+    .ledger-toolbar {
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+    }
+  }
+
+  .filter-input {
+    width: 100%;
+  }
+
+  @media (min-width: 560px) {
+    .filter-input { width: 230px; }
+  }
+
+  .table-wrap {
+    overflow-x: auto;
+    margin: 0 -4px;
+    padding: 0 4px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 13px;
+    min-width: 620px;
+  }
+
   th {
-    text-align: left; padding: 10px 12px; font-size: 11px; font-weight: 600;
-    text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-dim);
+    text-align: left;
+    padding: 10px 12px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-dim);
     border-bottom: 1px solid var(--glass-border);
+    white-space: nowrap;
   }
-  td { padding: 14px 12px; border-bottom: 1px solid var(--glass-border); vertical-align: top; }
-  tr:hover td { background: var(--bg-surface-hover); }
 
-  .badge { display: inline-flex; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 500; }
-  .badge-decided { background: rgba(16, 185, 129, 0.15); color: var(--accent-emerald); border: 1px solid rgba(16, 185, 129, 0.3); }
-  .badge-progress { background: rgba(245, 158, 11, 0.15); color: var(--accent-amber); border: 1px solid rgba(245, 158, 11, 0.3); }
-  .badge-blocked { background: rgba(244, 63, 94, 0.15); color: var(--accent-rose); border: 1px solid rgba(244, 63, 94, 0.3); }
-  .tag { background: rgba(125, 125, 125, 0.1); color: var(--text-muted); padding: 2px 6px; border-radius: 4px; font-family: var(--font-mono); font-size: 10px; }
+  td {
+    padding: 14px 12px;
+    border-bottom: 1px solid var(--glass-border);
+    vertical-align: top;
+    transition: background-color 0.2s ease;
+  }
 
-  /* Modal */
+  tbody tr {
+    transition: background-color 0.2s ease;
+  }
+
+  tbody tr:hover td {
+    background: var(--bg-surface-hover);
+  }
+
+  tbody tr td:first-child {
+    border-left: 2px solid transparent;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+  }
+
+  tbody tr:hover td:first-child {
+    border-left-color: var(--emerald-bright);
+  }
+
+  tbody tr:last-child td {
+    border-bottom: none;
+  }
+
+  /* Badges & Tags */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .badge::before {
+    content: '';
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+
+  .badge-decided {
+    background: rgba(16, 185, 129, 0.14);
+    color: var(--emerald-glow);
+    border: 1px solid rgba(16, 185, 129, 0.30);
+  }
+  html[data-theme="light"] .badge-decided {
+    color: #047857;
+    background: rgba(5, 150, 105, 0.12);
+    border-color: rgba(5, 150, 105, 0.28);
+  }
+
+  .badge-progress {
+    background: rgba(245, 158, 11, 0.14);
+    color: var(--accent-amber);
+    border: 1px solid rgba(245, 158, 11, 0.30);
+  }
+  html[data-theme="light"] .badge-progress {
+    color: #B45309;
+    background: rgba(217, 119, 6, 0.12);
+  }
+
+  .badge-blocked {
+    background: rgba(244, 63, 94, 0.14);
+    color: var(--accent-rose);
+    border: 1px solid rgba(244, 63, 94, 0.30);
+  }
+  html[data-theme="light"] .badge-blocked {
+    color: #BE123C;
+    background: rgba(225, 29, 72, 0.10);
+  }
+
+  .tag {
+    display: inline-block;
+    background: var(--emerald-soft);
+    color: var(--text-secondary);
+    border: 1px solid var(--glass-border);
+    padding: 3px 8px;
+    border-radius: 6px;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  /* Modals */
   .modal-overlay {
-    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-    background: rgba(0, 0, 0, 0.6); backdrop-filter: blur(8px);
-    display: flex; justify-content: center; align-items: center; padding: 16px;
-    opacity: 0; pointer-events: none; transition: opacity 0.25s ease; z-index: 200;
-  }
-  .modal-overlay.active { opacity: 1; pointer-events: auto; }
-  .modal {
-    background: var(--modal-bg); border: 1px solid var(--glass-border-light);
-    border-radius: var(--radius); padding: 24px; max-width: 540px; width: 100%;
-    box-shadow: var(--card-shadow); max-height: 90vh; overflow-y: auto;
+    position: fixed;
+    inset: 0;
+    background: rgba(3, 8, 6, 0.70);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 16px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+    z-index: 200;
   }
 
-  .toast {
-    position: fixed; bottom: 20px; right: 20px; background: var(--accent-emerald); color: #FFFFFF;
-    padding: 10px 18px; border-radius: var(--radius-sm); font-weight: 600; font-size: 12px;
-    box-shadow: 0 10px 25px rgba(16, 185, 129, 0.4); opacity: 0; transform: translateY(20px);
-    transition: all 0.3s ease; pointer-events: none; z-index: 300;
+  .modal-overlay.active {
+    opacity: 1;
+    pointer-events: auto;
   }
-  .toast.show { opacity: 1; transform: translateY(0); }
+
+  .modal {
+    background: var(--modal-bg);
+    border: 1px solid var(--glass-border-light);
+    border-radius: var(--radius);
+    padding: 22px;
+    max-width: 520px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: var(--specular-edge), var(--card-shadow);
+    transform: translateY(10px) scale(0.98);
+    transition: transform 0.3s var(--ease-spring);
+  }
+
+  .modal-overlay.active .modal {
+    transform: translateY(0) scale(1);
+  }
+
+  /* Toast */
+  .toast {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: var(--btn-primary-bg);
+    color: #FFFFFF;
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 12.5px;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    box-shadow: var(--btn-shadow);
+    opacity: 0;
+    transform: translateY(16px);
+    transition: all 0.3s var(--ease-spring);
+    pointer-events: none;
+    z-index: 300;
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
 </style>
 </head>
 <body>
 
-<div class="container">
-  <header class="header">
-    <div>
-      <div class="header-eyebrow">Operational Governance & Action Ledger</div>
-      <h1 class="title">ExecSync</h1>
-      <p class="subtitle">Single-file meeting governance tool & action tracker with 1-click email follow-ups.</p>
+<div class="ambient-backdrop" aria-hidden="true"></div>
+
+<nav class="topbar">
+  <div class="topbar-inner">
+    <div class="brand-lockup">
+      <div class="brand-mark" aria-hidden="true">ES</div>
+      <div class="brand-text">
+        <span class="brand-name">ExecSync</span>
+        <span class="brand-divider">·</span>
+        <span class="brand-tag">Governance Ledger</span>
+      </div>
     </div>
     <div class="btn-group">
-      <button class="btn" id="themeBtn" title="Toggle Theme">🖥️ System</button>
-      <button class="btn" id="samplesBtn">↻ Samples</button>
-      <button class="btn btn-primary" id="sendSummaryBtn">✉️ Send Board Summary</button>
+      <button class="btn" id="themeBtn" onclick="window.toggleTheme()">🖥️ System</button>
+      <button class="btn" id="samplesBtn" onclick="window.seedSampleData()">↻ <span class="btn-label-desktop">Samples</span></button>
+      <button class="btn btn-primary" id="sendSummaryBtn" onclick="window.exportBoardSummary()">✉️ <span class="btn-label-desktop">Board Summary</span><span class="btn-icon-nudge">↗</span></button>
     </div>
+  </div>
+</nav>
+
+<main class="container">
+  <header class="hero-header">
+    <div class="header-eyebrow">Operational Governance & Alignment</div>
+    <h1 class="title">Executive Decisions, <span class="title-secondary">Synchronized.</span></h1>
+    <p class="subtitle">Single-file meeting governance ledger &amp; action item tracker built for rapid executive alignment.</p>
   </header>
 
-  <section class="metrics-grid">
-    <div class="metric-card">
+  <section class="metrics-grid" aria-label="Governance Metrics">
+    <div class="metric-card specular-card">
       <span class="metric-label">Logged Decisions</span>
       <span class="metric-value" id="m-total">0</span>
     </div>
-    <div class="metric-card">
+    <div class="metric-card specular-card">
       <span class="metric-label">Executing</span>
-      <span class="metric-value" id="m-decided" style="color: var(--accent-emerald)">0</span>
+      <span class="metric-value" id="m-decided" style="color: var(--emerald-bright)">0</span>
     </div>
-    <div class="metric-card">
+    <div class="metric-card specular-card">
       <span class="metric-label">Blockers</span>
       <span class="metric-value" id="m-blocked" style="color: var(--accent-rose)">0</span>
     </div>
   </section>
 
-  <section class="glass-card">
-    <h3 style="font-size: 15px; font-weight: 600;">Log New Executive Decision / Blocker</h3>
-    <form id="decisionForm" onsubmit="return false;">
+  <div class="workspace-grid">
+    <section class="glass-card specular-card sticky-panel">
+      <h2 class="card-heading"><span class="card-heading-dot"></span>Log Decision / Blocker</h2>
       <div class="form-grid">
         <div class="full-width">
-          <label>Decision Title / Context</label>
-          <input type="text" id="f-title" placeholder="e.g., Approve Commslayer Live Workload Engine Deployment" required>
+          <label for="f-title">Decision Title / Context</label>
+          <input type="text" id="f-title" placeholder="e.g., Approve Commslayer Live Workload Engine">
         </div>
         <div>
-          <label>Impact Area</label>
+          <label for="f-area">Impact Area</label>
           <select id="f-area">
             <option value="Strategy">Strategy</option>
             <option value="Logistics/3PL">Logistics / 3PL</option>
@@ -292,11 +895,11 @@
           </select>
         </div>
         <div>
-          <label>Executive Owner</label>
-          <input type="text" id="f-owner" placeholder="e.g., Harold Castro" required>
+          <label for="f-owner">Executive Owner</label>
+          <input type="text" id="f-owner" placeholder="e.g., Harold Castro">
         </div>
-        <div>
-          <label>Governance Status</label>
+        <div class="full-width">
+          <label for="f-status">Governance Status</label>
           <select id="f-status">
             <option value="Decided">Decided</option>
             <option value="In Progress">In Progress</option>
@@ -304,108 +907,90 @@
           </select>
         </div>
         <div class="full-width">
-          <label>Strategic Rationale / Blocker Notes</label>
-          <textarea id="f-notes" rows="2" placeholder="Key trade-offs or specific blocker dependencies..."></textarea>
+          <label for="f-notes">Strategic Rationale / Blocker Notes</label>
+          <textarea id="f-notes" rows="3" placeholder="Key trade-offs or specific blocker dependencies..."></textarea>
         </div>
       </div>
-      <div style="margin-top: 14px; text-align: right;">
-        <button type="button" class="btn btn-primary" id="recordDecisionBtn">+ Record Decision</button>
+      <div style="margin-top: 16px;">
+        <button type="button" class="btn btn-primary btn-submit-full" id="recordBtn" onclick="window.handleSave()">
+          + Record Decision <span class="btn-icon-nudge">→</span>
+        </button>
       </div>
-    </form>
-  </section>
+    </section>
 
-  <section class="glass-card">
-    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; flex-wrap: wrap; gap: 8px;">
-      <h3 style="font-size: 15px; font-weight: 600;">Active Governance Ledger</h3>
-      <input type="text" id="tableFilter" placeholder="Filter decisions..." style="width: 180px;">
-    </div>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>Date</th>
-            <th>Area</th>
-            <th>Decision & Notes</th>
-            <th>Owner</th>
-            <th>Status</th>
-            <th style="text-align: right;">Actions</th>
-          </tr>
-        </thead>
-        <tbody id="logBody"></tbody>
-      </table>
-    </div>
-  </section>
-</div>
+    <section class="glass-card specular-card">
+      <div class="ledger-toolbar">
+        <h2 class="card-heading"><span class="card-heading-dot"></span>Active Governance Ledger</h2>
+        <input type="text" id="tableFilter" class="filter-input" placeholder="Filter by title, owner, area..." onkeyup="window.renderTable()">
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Area</th>
+              <th>Decision &amp; Notes</th>
+              <th>Owner</th>
+              <th>Status</th>
+              <th style="text-align: right;">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="logBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</main>
 
 <!-- Edit Modal Overlay -->
 <div class="modal-overlay" id="editModal">
   <div class="modal">
-    <h3 style="font-size: 16px; margin-bottom: 14px;">Edit Governance Entry</h3>
-    <form id="editForm" onsubmit="return false;">
-      <input type="hidden" id="e-id">
-      <div style="display: grid; gap: 10px;">
-        <div>
-          <label>Title</label>
-          <input type="text" id="e-title" required>
-        </div>
-        <div>
-          <label>Area</label>
-          <select id="e-area">
-            <option value="Strategy">Strategy</option>
-            <option value="Logistics/3PL">Logistics / 3PL</option>
-            <option value="AI & Automation">AI & Automation</option>
-            <option value="Customer Experience">Customer Experience</option>
-            <option value="Product & Pricing">Product & Pricing</option>
-            <option value="Finance & Legal">Finance & Legal</option>
-          </select>
-        </div>
-        <div>
-          <label>Owner</label>
-          <input type="text" id="e-owner" required>
-        </div>
-        <div>
-          <label>Status</label>
-          <select id="e-status">
-            <option value="Decided">Decided</option>
-            <option value="In Progress">In Progress</option>
-            <option value="Blocked">Blocked</option>
-          </select>
-        </div>
-        <div>
-          <label>Notes</label>
-          <textarea id="e-notes" rows="2"></textarea>
-        </div>
+    <h3 class="card-heading" style="margin-bottom: 16px;"><span class="card-heading-dot"></span>Edit Governance Entry</h3>
+    <input type="hidden" id="e-id">
+    <div style="display: grid; gap: 12px;">
+      <div><label for="e-title">Title</label><input type="text" id="e-title"></div>
+      <div>
+        <label for="e-area">Area</label>
+        <select id="e-area">
+          <option value="Strategy">Strategy</option>
+          <option value="Logistics/3PL">Logistics / 3PL</option>
+          <option value="AI & Automation">AI & Automation</option>
+          <option value="Customer Experience">Customer Experience</option>
+          <option value="Product & Pricing">Product & Pricing</option>
+          <option value="Finance & Legal">Finance & Legal</option>
+        </select>
       </div>
-      <div style="margin-top: 16px; text-align: right; display: flex; gap: 8px; justify-content: flex-end;">
-        <button type="button" class="btn" id="cancelEditBtn">Cancel</button>
-        <button type="button" class="btn btn-primary" id="saveEditBtn">Save Changes</button>
+      <div><label for="e-owner">Owner</label><input type="text" id="e-owner"></div>
+      <div>
+        <label for="e-status">Status</label>
+        <select id="e-status">
+          <option value="Decided">Decided</option>
+          <option value="In Progress">In Progress</option>
+          <option value="Blocked">Blocked</option>
+        </select>
       </div>
-    </form>
+      <div><label for="e-notes">Notes</label><textarea id="e-notes" rows="3"></textarea></div>
+    </div>
+    <div style="margin-top: 18px; display: flex; gap: 8px; justify-content: flex-end;">
+      <button type="button" class="btn" onclick="window.closeEditModal()">Cancel</button>
+      <button type="button" class="btn btn-primary" onclick="window.saveEdit()">Save Changes</button>
+    </div>
   </div>
 </div>
 
-<!-- Draft & Email Modal Overlay -->
-<div class="modal-overlay" id="draftModal">
+<!-- Email Follow-Up Modal -->
+<div class="modal-overlay" id="emailModal">
   <div class="modal">
-    <h3 style="font-size: 16px; margin-bottom: 6px;" id="d-title">✉️ Draft Ready</h3>
-    <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 12px;">Draft text has been copied to your clipboard. Choose a dispatch method below:</p>
-    
-    <div style="display: grid; gap: 10px; margin-bottom: 16px;">
-      <div>
-        <label>Subject</label>
-        <input type="text" id="d-subject" readonly>
-      </div>
-      <div>
-        <label>Body</label>
-        <textarea id="d-body" rows="6" readonly style="font-family: var(--font-mono); font-size: 12px;"></textarea>
-      </div>
-    </div>
-
-    <div style="display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; align-items: center;">
-      <button class="btn" onclick="window.closeDraftModal()">Close</button>
-      <a class="btn" id="d-gmail" target="_blank" rel="noopener">Gmail Web ↗</a>
-      <a class="btn" id="d-outlook" target="_blank" rel="noopener">Outlook Web ↗</a>
-      <a class="btn btn-primary" id="d-mailapp" target="_top" rel="noopener">Open Mail App ↗</a>
+    <h3 class="card-heading" style="margin-bottom: 10px;"><span class="card-heading-dot"></span>Draft Executive Follow-Up</h3>
+    <p style="font-size: 12.5px; color: var(--text-muted); margin-bottom: 12px;">
+      Draft copied to clipboard. Choose your client or copy directly:
+    </p>
+    <textarea id="emailPreviewText" rows="7" style="font-family: var(--font-mono); font-size: 11.5px; margin-bottom: 14px;" readonly></textarea>
+    <div style="display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap;">
+      <button type="button" class="btn" onclick="window.closeEmailModal()">Close</button>
+      <a id="btnGmail" href="#" target="_blank" class="btn">Gmail Web <span class="btn-icon-nudge">↗</span></a>
+      <a id="btnOutlook" href="#" target="_blank" class="btn">Outlook Web <span class="btn-icon-nudge">↗</span></a>
+      <a id="btnMailto" href="#" target="_top" class="btn btn-primary">Open Mail App <span class="btn-icon-nudge">↗</span></a>
     </div>
   </div>
 </div>
@@ -413,253 +998,247 @@
 <div class="toast" id="toast">Copied to Clipboard!</div>
 
 <script>
-  // Global scope variables & functions guaranteed for Google Apps Script execution
-  window.logs = [];
-  window.currentTheme = 'system';
+// Attach all app logic explicitly to window to bypass GAS iframe scope restrictions
+window.execApp = {
+  logs: [],
+  currentTheme: 'system'
+};
 
-  function safeGet(key) {
-    try { return localStorage.getItem(key); } catch (e) { return null; }
+function safeStorageGet(key) {
+  try { return localStorage.getItem(key); } catch(e) { return null; }
+}
+function safeStorageSet(key, val) {
+  try { localStorage.setItem(key, val); } catch(e) {}
+}
+
+window.execApp.logs = JSON.parse(safeStorageGet('execsync_v7')) || [];
+window.execApp.currentTheme = safeStorageGet('execsync_theme_v7') || 'system';
+
+window.getSystemTheme = function() {
+  try {
+    if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) return 'light';
+  } catch(e) {}
+  return 'dark';
+};
+
+window.applyTheme = function(theme) {
+  window.execApp.currentTheme = theme;
+  safeStorageSet('execsync_theme_v7', theme);
+
+  var effectiveTheme = theme === 'system' ? window.getSystemTheme() : theme;
+
+  document.documentElement.setAttribute('data-theme', effectiveTheme);
+  document.body.setAttribute('data-theme', effectiveTheme);
+
+  var btn = document.getElementById('themeBtn');
+  if (btn) {
+    if (theme === 'system') btn.textContent = '🖥️ System (' + (effectiveTheme === 'light' ? 'Light' : 'Dark') + ')';
+    else if (theme === 'dark') btn.textContent = '🌙 Dark';
+    else btn.textContent = '☀️ Light';
+  }
+};
+
+window.toggleTheme = function() {
+  if (window.execApp.currentTheme === 'system') window.applyTheme('dark');
+  else if (window.execApp.currentTheme === 'dark') window.applyTheme('light');
+  else window.applyTheme('system');
+};
+
+window.handleSave = function() {
+  var title = document.getElementById('f-title').value.trim();
+  var owner = document.getElementById('f-owner').value.trim();
+  if (!title || !owner) return alert('Please enter both a Decision Title and Owner.');
+
+  window.execApp.logs.unshift({
+    id: Date.now(),
+    date: new Date().toISOString().split('T')[0],
+    title: title,
+    area: document.getElementById('f-area').value,
+    owner: owner,
+    status: document.getElementById('f-status').value,
+    notes: document.getElementById('f-notes').value.trim()
+  });
+
+  window.saveAndRender();
+  document.getElementById('f-title').value = '';
+  document.getElementById('f-owner').value = '';
+  document.getElementById('f-notes').value = '';
+  window.showToast('Decision recorded');
+};
+
+window.openEditModal = function(id) {
+  var item = window.execApp.logs.find(function(i) { return i.id === id; });
+  if (!item) return;
+  document.getElementById('e-id').value = item.id;
+  document.getElementById('e-title').value = item.title;
+  document.getElementById('e-area').value = item.area;
+  document.getElementById('e-owner').value = item.owner;
+  document.getElementById('e-status').value = item.status;
+  document.getElementById('e-notes').value = item.notes || '';
+  document.getElementById('editModal').classList.add('active');
+};
+
+window.closeEditModal = function() {
+  document.getElementById('editModal').classList.remove('active');
+};
+
+window.closeEmailModal = function() {
+  document.getElementById('emailModal').classList.remove('active');
+};
+
+window.saveEdit = function() {
+  var id = Number(document.getElementById('e-id').value);
+  var index = window.execApp.logs.findIndex(function(i) { return i.id === id; });
+  if (index !== -1) {
+    window.execApp.logs[index].title = document.getElementById('e-title').value.trim();
+    window.execApp.logs[index].area = document.getElementById('e-area').value;
+    window.execApp.logs[index].owner = document.getElementById('e-owner').value.trim();
+    window.execApp.logs[index].status = document.getElementById('e-status').value;
+    window.execApp.logs[index].notes = document.getElementById('e-notes').value.trim();
+    window.saveAndRender();
+    window.showToast('Entry updated');
+  }
+  window.closeEditModal();
+};
+
+window.sendEmailFollowup = function(id) {
+  var i = window.execApp.logs.find(function(item) { return item.id === id; });
+  if (!i) return;
+
+  var subjectText = '[Executive Follow-Up] ' + i.status.toUpperCase() + ': ' + i.title;
+  var bodyText =
+    'Hi ' + i.owner + ',\n\nFollowing up on our recent meeting decision:\n\n' +
+    '• Decision: ' + i.title + '\n' +
+    '• Area: ' + i.area + '\n' +
+    '• Current Status: ' + i.status + '\n' +
+    '• Rationale/Notes: ' + (i.notes || 'N/A') + '\n\n' +
+    'Please let me know if there are any blockers holding up execution.\n\nBest regards,\n[Your Name]';
+
+  window.openEmailModal(subjectText, bodyText);
+};
+
+window.exportBoardSummary = function() {
+  if (window.execApp.logs.length === 0) return alert('Log at least one decision first!');
+  var subjectText = '[Executive Board Summary] Action & Decision Governance Ledger';
+  var bodyText = 'Executive Alignment & Decision Summary\nGenerated on ' + new Date().toLocaleDateString() + '\n\n';
+
+  window.execApp.logs.forEach(function(i) {
+    bodyText += '• [' + i.status + '] (' + i.area + ') ' + i.title + ' — Owner: ' + i.owner + '\n';
+    if (i.notes) bodyText += '   Notes: ' + i.notes + '\n';
+  });
+  bodyText += '\nBest regards,\n[Your Name]';
+
+  window.openEmailModal(subjectText, bodyText);
+};
+
+window.openEmailModal = function(subjectText, bodyText) {
+  var fullText = 'Subject: ' + subjectText + '\n\n' + bodyText;
+  document.getElementById('emailPreviewText').value = fullText;
+
+  try {
+    navigator.clipboard.writeText(fullText).then(function() {
+      window.showToast('Draft copied to clipboard!');
+    });
+  } catch(e) {}
+
+  var gmailUrl = 'https://mail.google.com/mail/?view=cm&fs=1&tf=1&su=' + encodeURIComponent(subjectText) + '&body=' + encodeURIComponent(bodyText);
+  var outlookUrl = 'https://outlook.office.com/mail/deeplink/compose?subject=' + encodeURIComponent(subjectText) + '&body=' + encodeURIComponent(bodyText);
+  var mailtoUrl = 'mailto:?subject=' + encodeURIComponent(subjectText) + '&body=' + encodeURIComponent(bodyText);
+
+  document.getElementById('btnGmail').href = gmailUrl;
+  document.getElementById('btnOutlook').href = outlookUrl;
+  document.getElementById('btnMailto').href = mailtoUrl;
+
+  document.getElementById('emailModal').classList.add('active');
+};
+
+window.deleteItem = function(id) {
+  window.execApp.logs = window.execApp.logs.filter(function(i) { return i.id !== id; });
+  window.saveAndRender();
+};
+
+window.saveAndRender = function() {
+  safeStorageSet('execsync_v7', JSON.stringify(window.execApp.logs));
+  window.renderTable();
+  window.renderMetrics();
+};
+
+window.renderMetrics = function() {
+  document.getElementById('m-total').textContent = window.execApp.logs.length;
+  document.getElementById('m-decided').textContent = window.execApp.logs.filter(function(i) { return i.status === 'Decided'; }).length;
+  document.getElementById('m-blocked').textContent = window.execApp.logs.filter(function(i) { return i.status === 'Blocked'; }).length;
+};
+
+window.renderTable = function() {
+  var q = (document.getElementById('tableFilter').value || '').toLowerCase();
+  var filtered = window.execApp.logs.filter(function(i) {
+    return i.title.toLowerCase().indexOf(q) !== -1 || i.owner.toLowerCase().indexOf(q) !== -1 || i.area.toLowerCase().indexOf(q) !== -1;
+  });
+  var tbody = document.getElementById('logBody');
+  tbody.innerHTML = '';
+
+  if (filtered.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="6" style="text-align: center; color: var(--text-dim); padding: 32px 16px;">No decisions logged yet. Click "↻ Samples" above to populate.</td></tr>';
+    return;
   }
 
-  function safeSet(key, val) {
-    try { localStorage.setItem(key, val); } catch (e) {}
-  }
+  filtered.forEach(function(i) {
+    var tr = document.createElement('tr');
+    var badgeClass = i.status === 'Decided' ? 'badge-decided' : i.status === 'Blocked' ? 'badge-blocked' : 'badge-progress';
+    tr.innerHTML =
+      '<td style="font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 11.5px; color: var(--text-dim); white-space: nowrap;">' + i.date + '</td>' +
+      '<td><span class="tag">' + i.area + '</span></td>' +
+      '<td>' +
+        '<div style="font-weight: 600; color: var(--text-main);">' + i.title + '</div>' +
+        (i.notes ? '<div style="font-size: 12.5px; color: var(--text-muted); margin-top: 4px; line-height: 1.45;">' + i.notes + '</div>' : '') +
+      '</td>' +
+      '<td style="color: var(--text-muted); font-size: 12.5px; white-space: nowrap;">' + i.owner + '</td>' +
+      '<td><span class="badge ' + badgeClass + '">' + i.status + '</span></td>' +
+      '<td style="text-align: right;">' +
+        '<div style="display: flex; gap: 5px; justify-content: flex-end;">' +
+          '<button type="button" class="btn btn-sm" onclick="window.sendEmailFollowup(' + i.id + ')" title="Send Email Follow-Up">✉️</button>' +
+          '<button type="button" class="btn btn-sm" onclick="window.openEditModal(' + i.id + ')" title="Edit Entry">✏️</button>' +
+          '<button type="button" class="btn btn-sm" onclick="window.deleteItem(' + i.id + ')" title="Delete">✕</button>' +
+        '</div>' +
+      '</td>';
+    tbody.appendChild(tr);
+  });
+};
 
-  window.applyTheme = function(theme) {
-    window.currentTheme = theme;
-    safeSet('exec_theme_v7', theme);
-    document.documentElement.setAttribute('data-theme', theme);
-    const btn = document.getElementById('themeBtn');
-    if (btn) {
-      if (theme === 'system') btn.textContent = '🖥️ System';
-      else if (theme === 'dark') btn.textContent = '🌙 Dark';
-      else btn.textContent = '☀️ Light';
+window.showToast = function(msg) {
+  var t = document.getElementById('toast');
+  t.textContent = msg || 'Copied to Clipboard!';
+  t.classList.add('show');
+  setTimeout(function() { t.classList.remove('show'); }, 3000);
+};
+
+window.seedSampleData = function() {
+  window.execApp.logs = [
+    { id: 1, date: '2026-11-08', area: 'Logistics/3PL', title: 'Restructure UK Reverse Logistics Framework', owner: 'Harold Castro', status: 'Decided', notes: 'Enforce MOCRA/UK Laws; redirect unsealed returns to Toiletries Amnesty ESG channels.' },
+    { id: 2, date: '2026-11-05', area: 'Product & Pricing', title: 'Formulate "Sheer" Day Balm SKU Expansion', owner: 'C-Suite / R&D', status: 'In Progress', notes: 'Targeting carotenoid staining issue driving 16.7% negative reviews.' },
+    { id: 3, date: '2026-11-02', area: 'AI & Automation', title: 'Commslayer Live Workload Triage Engine', owner: 'Harold Castro', status: 'Decided', notes: 'Deployed Google Apps Script web app with concurrency locking for shift lead ticket batching.' }
+  ];
+  window.saveAndRender();
+  window.showToast('Sample decisions loaded');
+};
+
+// Specular cursor spotlight tracking
+document.addEventListener('pointermove', function(e) {
+  var cards = document.querySelectorAll('.specular-card');
+  cards.forEach(function(card) {
+    var rect = card.getBoundingClientRect();
+    var x = e.clientX - rect.left;
+    var y = e.clientY - rect.top;
+    if (x >= -80 && x <= rect.width + 80 && y >= -80 && y <= rect.height + 80) {
+      card.style.setProperty('--mouse-x', x + 'px');
+      card.style.setProperty('--mouse-y', y + 'px');
     }
-  };
+  });
+});
 
-  window.toggleTheme = function() {
-    if (window.currentTheme === 'system') window.applyTheme('dark');
-    else if (window.currentTheme === 'dark') window.applyTheme('light');
-    else window.applyTheme('system');
-  };
-
-  window.handleSave = function(e) {
-    if (e && e.preventDefault) e.preventDefault();
-    const titleEl = document.getElementById('f-title');
-    const ownerEl = document.getElementById('f-owner');
-    
-    if (!titleEl || !ownerEl) return false;
-    
-    const titleVal = titleEl.value.trim();
-    const ownerVal = ownerEl.value.trim();
-    
-    if (!titleVal) { titleEl.focus(); return false; }
-    if (!ownerVal) { ownerEl.focus(); return false; }
-
-    window.logs.unshift({
-      id: Date.now(),
-      date: new Date().toISOString().split('T')[0],
-      title: titleVal,
-      area: document.getElementById('f-area').value,
-      owner: ownerVal,
-      status: document.getElementById('f-status').value,
-      notes: document.getElementById('f-notes').value.trim()
-    });
-    
-    window.saveAndRender();
-    document.getElementById('decisionForm').reset();
-    return false;
-  };
-
-  window.openEditModal = function(id) {
-    const item = window.logs.find(i => i.id === id);
-    if (!item) return;
-    document.getElementById('e-id').value = item.id;
-    document.getElementById('e-title').value = item.title;
-    document.getElementById('e-area').value = item.area;
-    document.getElementById('e-owner').value = item.owner;
-    document.getElementById('e-status').value = item.status;
-    document.getElementById('e-notes').value = item.notes || '';
-    document.getElementById('editModal').classList.add('active');
-  };
-
-  window.closeEditModal = function() {
-    document.getElementById('editModal').classList.remove('active');
-  };
-
-  window.saveEdit = function(e) {
-    if (e && e.preventDefault) e.preventDefault();
-    const id = Number(document.getElementById('e-id').value);
-    const index = window.logs.findIndex(i => i.id === id);
-    if (index !== -1) {
-      window.logs[index].title = document.getElementById('e-title').value.trim();
-      window.logs[index].area = document.getElementById('e-area').value;
-      window.logs[index].owner = document.getElementById('e-owner').value.trim();
-      window.logs[index].status = document.getElementById('e-status').value;
-      window.logs[index].notes = document.getElementById('e-notes').value.trim();
-      window.saveAndRender();
-    }
-    window.closeEditModal();
-    return false;
-  };
-
-  window.showDraftModal = function(title, subject, body) {
-    document.getElementById('d-title').textContent = title;
-    document.getElementById('d-subject').value = subject;
-    document.getElementById('d-body').value = body;
-
-    const encSub = encodeURIComponent(subject);
-    const encBody = encodeURIComponent(body);
-
-    document.getElementById('d-mailapp').href = `mailto:?subject=${encSub}&body=${encBody}`;
-    document.getElementById('d-gmail').href = `https://mail.google.com/mail/?view=cm&fs=1&tf=1&su=${encSub}&body=${encBody}`;
-    document.getElementById('d-outlook').href = `https://outlook.live.com/mail/0/deeplink/compose?subject=${encSub}&body=${encBody}`;
-
-    window.fallbackCopyText(`Subject: ${subject}\n\n${body}`);
-    document.getElementById('draftModal').classList.add('active');
-  };
-
-  window.closeDraftModal = function() {
-    document.getElementById('draftModal').classList.remove('active');
-  };
-
-  window.sendEmailFollowup = function(id) {
-    const i = window.logs.find(item => item.id === id);
-    if (!i) return;
-
-    const subjectText = `[Executive Follow-Up] ${i.status.toUpperCase()}: ${i.title}`;
-    const bodyText = 
-      `Hi ${i.owner},\n\nFollowing up on our recent meeting decision:\n\n` +
-      `• Decision: ${i.title}\n` +
-      `• Area: ${i.area}\n` +
-      `• Current Status: ${i.status}\n` +
-      `• Rationale/Notes: ${i.notes || 'N/A'}\n\n` +
-      `Please let me know if there are any blockers holding up execution.\n\nBest regards,\n[Your Name]`;
-
-    window.showDraftModal("✉️ Follow-Up Draft Ready", subjectText, bodyText);
-  };
-
-  window.exportBoardSummary = function() {
-    if (window.logs.length === 0) return alert('Log at least one decision first!');
-    const subjectText = `Executive Alignment & Decision Summary (${new Date().toLocaleDateString()})`;
-    let bodyText = `Executive Decision Log Summary - ${new Date().toLocaleDateString()}\n\n`;
-    window.logs.forEach(i => {
-      bodyText += `[${i.status.toUpperCase()}] ${i.title}\nArea: ${i.area} | Owner: ${i.owner}\nNotes: ${i.notes || 'N/A'}\n\n`;
-    });
-    bodyText += `Best regards,\n[Your Name]`;
-
-    window.showDraftModal("✉️ Board Summary Ready", subjectText, bodyText);
-  };
-
-  window.fallbackCopyText = function(text) {
-    if (navigator.clipboard && window.isSecureContext) {
-      navigator.clipboard.writeText(text).then(() => window.showToast('Copied draft to clipboard!')).catch(() => window.copyViaTextarea(text));
-    } else {
-      window.copyViaTextarea(text);
-    }
-  };
-
-  window.copyViaTextarea = function(text) {
-    const ta = document.createElement('textarea');
-    ta.value = text;
-    ta.style.position = 'fixed'; ta.style.opacity = '0';
-    document.body.appendChild(ta);
-    ta.focus(); ta.select();
-    try { document.execCommand('copy'); window.showToast('Copied draft to clipboard!'); } catch (err) {}
-    document.body.removeChild(ta);
-  };
-
-  window.deleteItem = function(id) {
-    window.logs = window.logs.filter(i => i.id !== id);
-    window.saveAndRender();
-  };
-
-  window.saveAndRender = function() {
-    safeSet('exec_decisions_v7', JSON.stringify(window.logs));
-    window.renderTable();
-    window.renderMetrics();
-  };
-
-  window.renderMetrics = function() {
-    document.getElementById('m-total').textContent = window.logs.length;
-    document.getElementById('m-decided').textContent = window.logs.filter(i => i.status === 'Decided').length;
-    document.getElementById('m-blocked').textContent = window.logs.filter(i => i.status === 'Blocked').length;
-  };
-
-  window.renderTable = function() {
-    const filterEl = document.getElementById('tableFilter');
-    const q = filterEl ? filterEl.value.toLowerCase() : '';
-    const filtered = window.logs.filter(i => i.title.toLowerCase().includes(q) || i.owner.toLowerCase().includes(q) || i.area.toLowerCase().includes(q));
-    const tbody = document.getElementById('logBody');
-    if (!tbody) return;
-    tbody.innerHTML = '';
-
-    if (filtered.length === 0) {
-      tbody.innerHTML = `<tr><td colspan="6" style="text-align: center; color: var(--text-dim); padding: 24px;">No decisions logged yet. Click "Samples" above to prefill.</td></tr>`;
-      return;
-    }
-
-    filtered.forEach(i => {
-      const tr = document.createElement('tr');
-      const badgeClass = i.status === 'Decided' ? 'badge-decided' : i.status === 'Blocked' ? 'badge-blocked' : 'badge-progress';
-      tr.innerHTML = `
-        <td style="font-family: var(--font-mono); font-size: 11px; color: var(--text-dim);">${i.date}</td>
-        <td><span class="tag">${i.area}</span></td>
-        <td>
-          <div style="font-weight: 500; color: var(--text-main);">${i.title}</div>
-          ${i.notes ? `<div style="font-size: 12px; color: var(--text-muted); margin-top: 4px;">${i.notes}</div>` : ''}
-        </td>
-        <td style="color: var(--text-muted); font-size: 12px;">${i.owner}</td>
-        <td><span class="badge ${badgeClass}">${i.status}</span></td>
-        <td style="text-align: right;">
-          <div style="display: flex; gap: 4px; justify-content: flex-end;">
-            <button type="button" class="btn btn-sm" onclick="window.sendEmailFollowup(${i.id})" title="Send Email Follow-Up">✉️</button>
-            <button type="button" class="btn btn-sm" onclick="window.openEditModal(${i.id})" title="Edit Entry">✏️</button>
-            <button type="button" class="btn btn-sm" onclick="window.deleteItem(${i.id})" title="Delete">✕</button>
-          </div>
-        </td>
-      `;
-      tbody.appendChild(tr);
-    });
-  };
-
-  window.showToast = function(msg = 'Copied to Clipboard!') {
-    const t = document.getElementById('toast');
-    if (!t) return;
-    t.textContent = msg;
-    t.classList.add('show');
-    setTimeout(() => t.classList.remove('show'), 3000);
-  };
-
-  window.seedSampleData = function() {
-    window.logs = [
-      { id: 1, date: '2026-11-08', area: 'Logistics/3PL', title: 'Restructure UK Reverse Logistics Framework', owner: 'Harold Castro', status: 'Decided', notes: 'Enforce MOCRA/UK Laws; redirect unsealed returns to Toiletries Amnesty ESG channels.' },
-      { id: 2, date: '2026-11-05', area: 'Product & Pricing', title: 'Formulate "Sheer" Day Balm SKU Expansion', owner: 'C-Suite / R&D', status: 'In Progress', notes: 'Targeting carotenoid staining issue driving 16.7% negative reviews.' },
-      { id: 3, date: '2026-11-02', area: 'AI & Automation', title: 'Commslayer Live Workload Triage Engine', owner: 'Harold Castro', status: 'Decided', notes: 'Deployed Google Apps Script web app with concurrency locking for shift lead ticket batching.' }
-    ];
-    window.saveAndRender();
-  };
-
-  // Explicit window load initialization
-  window.onload = function() {
-    try {
-      const raw = safeGet('exec_decisions_v7');
-      window.logs = raw ? JSON.parse(raw) : [];
-    } catch (e) { window.logs = []; }
-
-    window.currentTheme = safeGet('exec_theme_v7') || 'system';
-    window.applyTheme(window.currentTheme);
-
-    document.getElementById('themeBtn')?.addEventListener('click', window.toggleTheme);
-    document.getElementById('samplesBtn')?.addEventListener('click', window.seedSampleData);
-    document.getElementById('sendSummaryBtn')?.addEventListener('click', window.exportBoardSummary);
-    document.getElementById('recordDecisionBtn')?.addEventListener('click', window.handleSave);
-    document.getElementById('cancelEditBtn')?.addEventListener('click', window.closeEditModal);
-    document.getElementById('saveEditBtn')?.addEventListener('click', window.saveEdit);
-    document.getElementById('tableFilter')?.addEventListener('keyup', window.renderTable);
-
-    window.saveAndRender();
-  };
+// Immediate inline initialization
+window.applyTheme(window.execApp.currentTheme);
+window.saveAndRender();
 </script>
 </body>
 </html>
